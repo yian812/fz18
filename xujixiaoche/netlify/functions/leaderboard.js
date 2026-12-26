@@ -1,8 +1,5 @@
 import { getStore } from '@netlify/blobs';
 
-// 管理员清空口令，请自行修改成你知道的暗号
-const ADMIN_KEY = 'xunji-admin-2026';
-
 const STORE = 'xunji_leaderboard';
 const KEY = 'entries';
 const MAX_ROWS = 500;
@@ -21,7 +18,7 @@ export default async (req) => {
       headers: {
         'Access-Control-Allow-Origin': '*',
         'Access-Control-Allow-Methods': 'GET,POST,DELETE,OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type,x-admin-key'
+        'Access-Control-Allow-Headers': 'Content-Type'
       }
     });
   }
@@ -73,10 +70,7 @@ export default async (req) => {
       return ok({ error: '提交繁忙，请重试' }, 503);
     }
 
-    // 管理员清空全班共享榜
     if (req.method === 'DELETE') {
-      const key = req.headers.get('x-admin-key') || '';
-      if (key !== ADMIN_KEY) return ok({ error: '无权限' }, 403);
       await store.delete(KEY);
       return ok({ ok: true });
     }
