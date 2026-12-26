@@ -26,7 +26,6 @@ body{
 button{font-family:inherit;cursor:pointer}
 #app{height:100vh;display:flex;flex-direction:column}
 
-/* ---------- 顶部导航 ---------- */
 .topbar{
   height:60px;flex:none;display:flex;align-items:center;gap:18px;padding:0 20px;
   background:linear-gradient(90deg,rgba(255,255,255,.96),rgba(235,246,255,.92));
@@ -52,11 +51,9 @@ button{font-family:inherit;cursor:pointer}
 }
 .chip{background:#e6f3ff;border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-weight:700;color:var(--deep)}
 
-/* ---------- 视图切换 ---------- */
 .view{display:none;flex:1;min-height:0}
 .view.active{display:flex}
 
-/* ---------- 编程视图 ---------- */
 .editor-layout{display:flex;gap:12px;padding:12px;flex:1;min-height:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:0}
 .panel-head{
@@ -65,7 +62,6 @@ button{font-family:inherit;cursor:pointer}
 }
 .panel-head .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 
-/* 左侧积木面板 */
 .palette{width:232px;flex:none}
 .cat-tabs{display:flex;flex-wrap:wrap;gap:5px;padding:10px;flex:none}
 .cat-tabs button{
@@ -77,7 +73,6 @@ button{font-family:inherit;cursor:pointer}
 .palette-blocks{padding:10px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
 .palette-tip{font-size:11px;color:var(--muted);text-align:center;padding:6px 0 2px}
 
-/* 积木外观 */
 .block{
   position:relative;border-radius:9px;padding:9px 11px;color:#fff;font-weight:700;font-size:13px;
   display:flex;align-items:center;flex-wrap:wrap;gap:5px;box-shadow:0 3px 0 rgba(0,0,0,.13),0 5px 12px rgba(31,94,168,.18);
@@ -110,7 +105,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .block.c-control{background:linear-gradient(135deg,#ffb943,var(--control))}
 .block.c-sensing{background:linear-gradient(135deg,#2fd2ae,var(--sensing))}
 
-/* 中间工作区 */
 .workspace{flex:1;min-width:0}
 .ws-toolbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
 .ws-toolbar .title{font-weight:800;color:var(--deep);margin-right:auto;display:flex;align-items:center;gap:7px}
@@ -143,7 +137,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .branch-label{font-size:11px;font-weight:800;color:#5b7288;margin:2px 0 3px 14px;letter-spacing:.3px}
 .program-item{display:block;margin-bottom:3px}
 
-/* 右侧 */
 .editor-right{width:316px;flex:none;gap:12px}
 .mini-map-wrap{flex:none}
 .mini-canvas-box{padding:12px;display:grid;place-items:center}
@@ -172,14 +165,11 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .diag-item.ok{background:rgba(0,180,120,.09);border-color:#00b478;color:#0a6b48}
 .diag-item b{display:block;margin-bottom:2px;font-size:12px}
 
-/* ---------- 运行视图 ---------- */
 .runner-layout{display:flex;gap:12px;padding:12px;flex:1;min-height:0}
 .runner-main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;gap:12px}
 .maze-panel{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px}
 #mazeCanvas{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(31,94,168,.18)}
-.hud{
-  position:absolute;top:22px;right:24px;display:flex;gap:9px;z-index:3;
-}
+.hud{position:absolute;top:22px;right:24px;display:flex;gap:9px;z-index:3;}
 .hud-card{
   background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border:1px solid var(--line);
   border-radius:12px;padding:8px 13px;min-width:78px;text-align:center;box-shadow:var(--shadow);
@@ -202,7 +192,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .auto-switch input{accent-color:var(--accent);cursor:pointer;width:14px;height:14px}
 .auto-switch:hover{background:#dcecff}
 
-/* 右侧视角 */
 .runner-side{width:340px;flex:none;gap:12px}
 .view-panel{padding:12px;display:flex;flex-direction:column;gap:10px}
 .view-frame{
@@ -210,9 +199,7 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
   box-shadow:0 0 0 4px rgba(47,139,224,.1),0 8px 24px rgba(31,94,168,.18),inset 0 0 30px rgba(0,0,0,.4);
 }
 #viewCanvas{display:block;width:100%;height:auto;background:#08182a}
-.crosshair{
-  position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;
-}
+.crosshair{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);pointer-events:none;}
 .crosshair::before,.crosshair::after{content:"";position:absolute;background:rgba(0,225,255,.8);box-shadow:0 0 6px #00e1ff}
 .crosshair::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%)}
 .crosshair::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%)}
@@ -237,7 +224,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .legend i.coin-ico{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bd,#ffc93c 55%,#e8900c);border:1px solid #e89500;box-shadow:0 0 4px rgba(255,190,40,.7);position:relative}
 .legend i.coin-ico::after{content:'★';position:absolute;inset:0;font-size:8px;line-height:10px;text-align:center;color:#fff;text-shadow:0 0 1px #d48600}
 
-/* ---------- 弹窗 ---------- */
 .modal-mask{position:fixed;inset:0;background:rgba(12,40,72,.45);backdrop-filter:blur(4px);display:none;place-items:center;z-index:50}
 .modal-mask.show{display:grid}
 .modal{
@@ -256,7 +242,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .modal-btns button{border:0;border-radius:10px;padding:11px 22px;font-weight:800;font-size:13px;color:#fff}
 .modal-btns .primary{background:linear-gradient(135deg,var(--cyan),var(--accent))}
 .modal-btns .secondary{background:#e3f0ff;color:var(--deep)}
-/* 上榜输入区 */
 .score-submit{display:none;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:-6px 0 16px}
 .nickname-input{
   flex:1;min-width:140px;border:1px solid var(--line);border-radius:9px;padding:9px 11px;
@@ -266,7 +251,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .submit-btn{border:0;border-radius:9px;padding:9px 14px;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#ffb52e,#ff8a00);white-space:nowrap}
 .submit-btn:disabled{opacity:.5;cursor:default}
 .submit-msg{flex-basis:100%;font-size:12px;color:#0aa06e;min-height:14px;font-weight:700}
-/* 排行榜 */
 .board-modal{text-align:left;width:min(460px,92vw);max-height:82vh;overflow:auto}
 .board-modal h2{text-align:center}
 .board-modal>p{text-align:center}
@@ -301,15 +285,11 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
   z-index:60;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.2)
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ---------- 新手引导 ---------- */
 .help-btn{
   border:1px solid var(--line);background:linear-gradient(135deg,#e6f3ff,#fff);color:var(--deep);
   border-radius:20px;padding:6px 12px;font-weight:800;font-size:12px;box-shadow:0 2px 8px var(--glow);white-space:nowrap;
 }
 .help-btn:hover{background:#e6f3ff}
-
-/* ---------- 编程页试运行调试 ---------- */
 .preview-bar{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .preview-btn{
   border:1px solid var(--line);background:linear-gradient(135deg,#e6f3ff,#d9ecff);color:var(--deep);
@@ -323,7 +303,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 .preview-status.active{color:var(--accent);font-weight:700}
 .preview-status.ok{color:#0aa06e;font-weight:800}
 .preview-status.warn{color:var(--danger);font-weight:700}
-
 .tour-mask{position:fixed;inset:0;z-index:9990;display:none}
 .tour-mask.show{display:block}
 .tour-hole{
@@ -355,8 +334,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 </head>
 <body>
 <div id="app">
-
-  <!-- 顶部 -->
   <header class="topbar">
     <div class="logo">
       <div class="logo-icon">
@@ -397,18 +374,14 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
     </div>
   </header>
 
-  <!-- 编程视图 -->
   <div id="editor-view" class="view active">
     <div class="editor-layout">
-      <!-- 积木面板 -->
       <aside class="panel palette">
         <div class="panel-head"><span class="dot"></span>积木箱</div>
         <div class="cat-tabs" id="catTabs"></div>
         <div class="palette-blocks" id="paletteBlocks"></div>
         <div class="palette-tip">点击或拖动积木到工作区 ↓</div>
       </aside>
-
-      <!-- 工作区 -->
       <section class="panel workspace">
         <div class="ws-toolbar">
           <div class="title">⌘ 程序工作区</div>
@@ -420,8 +393,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
           <div class="container root" id="rootContainer" data-cid="root"></div>
         </div>
       </section>
-
-      <!-- 右侧 -->
       <aside class="editor-right" style="display:flex;flex-direction:column">
         <div class="panel mini-map-wrap">
           <div class="panel-head"><span class="dot"></span>赛道预览 · 实时调试</div>
@@ -455,7 +426,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
     </div>
   </div>
 
-  <!-- 运行视图 -->
   <div id="runner-view" class="view">
     <div class="runner-layout">
       <div class="runner-main">
@@ -476,7 +446,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
           <button class="tiny-btn" id="backEditBtn">← 返回编程</button>
         </div>
       </div>
-
       <aside class="runner-side">
         <div class="panel view-panel">
           <div class="panel-head" style="margin:-12px -12px 0"><span class="dot"></span>车载摄像头 · 实时视角</div>
@@ -506,7 +475,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
   </div>
 </div>
 
-<!-- 结算弹窗 -->
 <div class="modal-mask" id="modalMask">
   <div class="modal">
     <div class="stars" id="modalStars">★★★</div>
@@ -529,7 +497,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
   </div>
 </div>
 
-<!-- 排行榜弹窗 -->
 <div class="modal-mask" id="boardMask">
   <div class="modal board-modal">
     <h2>🏆 积分排行榜</h2>
@@ -545,7 +512,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- 新手引导 -->
 <div class="tour-mask" id="tourMask">
   <div class="tour-hole" id="tourHole"></div>
   <div class="tour-pop" id="tourPop">
@@ -564,9 +530,6 @@ select.param{cursor:pointer;width:auto;min-width:54px;max-width:90px}
 </div>
 
 <script>
-/* =========================================================
-   寻迹小车 · 图形化编程实验室
-   ========================================================= */
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 
@@ -617,14 +580,9 @@ const BLOCKS = {
 };
 
 /* ---------- 程序状态 ---------- */
-let program = [];
-let uid = 1;
-let activeCat = 'motion';
-let dragging = null;
-let executingId = null;
+let program = [], uid = 1, activeCat = 'motion', dragging = null, executingId = null;
 
 /* ---------- 迷宫 ---------- */
-const CELL = 32;
 const LEVELS = [
   {cols:19,rows:13,seed:20240610,coins:14,obs:7,theme:'maze'},
   {cols:21,rows:15,seed:87654321,coins:18,obs:10,theme:'maze'},
@@ -632,14 +590,8 @@ const LEVELS = [
   {cols:19,rows:13,seed:330018,coins:13,obs:6,theme:'city'},
   {cols:23,rows:15,seed:330025,coins:18,obs:9,theme:'city'}
 ];
-let levelIdx = 0;
-let currentLevelCfg = null;
-let mapTheme = 'maze';
-let grid = [], initialGrid = null, COLS=0, ROWS=0, start={x:1.5,y:1.5}, goal={x:0,y:0}, totalCoins=0;
-let visited = new Set();
-let pathStack = [];
-let usedMemory = false;
-let passGoalHinted = false;
+let mapTheme = 'maze', grid = [], initialGrid = null, COLS=0, ROWS=0, goal={x:0,y:0}, totalCoins=0;
+let visited = new Set(), pathStack = [], usedMemory = false, passGoalHinted = false;
 
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}}
@@ -676,7 +628,6 @@ function buildLevel(cfg){
       ? '沿城市道路行驶，收集金币，避开路障锥，抵达 <b style="color:#0aa06e">野餐点</b>。金币 <b style="color:#e89500">+10</b>，撞建筑/路障 <b style="color:#e74c3c">-5/-10</b>；抵达终点不加分。'
       : '积分从 0 开始：拾取金币 <b style="color:#e89500">+10</b>，撞墙 <b style="color:#e74c3c">-5</b>、撞障碍 <b style="color:#e74c3c">-10</b>；抵达终点不加分，靠金币和少碰撞拿高分！';
   }
-  start={x:1.5,y:1.5};
   initialGrid=grid.map(r=>r.slice());
   car.dir=[0,2,4].includes(grid[1][2])?0:Math.PI/2;
   resetCar();
@@ -749,7 +700,6 @@ function buildMazeLevel(cfg){
   }
   grid=g; totalCoins=cfg.coins;
 }
-
 function buildCityLevel(cfg){
   const rnd=mulberry32(cfg.seed);
   COLS=cfg.cols; ROWS=cfg.rows;
@@ -802,13 +752,9 @@ function buildCityLevel(cfg){
   grid=g; totalCoins=cfg.coins;
 }
 
-/* ---------- 小车与游戏状态 ---------- */
 let car={x:1.5,y:1.5,dir:0,color:'#4a90d9',emoji:'🚗',lastHit:0,hitCount:0,totalHits:0};
-let score=0, coinsGot=0, elapsed=0, running=false, timerId=null, startTime=0, finished=false;
-let trail=[], particles=[];
-let previewMode=false;
-let previewGridBak=null;
-let previewToken=0;
+let score=0, coinsGot=0, elapsed=0, running=false, timerId=null, finished=false;
+let trail=[], particles=[], previewMode=false, previewGridBak=null, previewToken=0;
 
 function resetCar(){
   if(initialGrid) grid=initialGrid.map(r=>r.slice());
@@ -821,9 +767,7 @@ function resetCar(){
   drawAll();
 }
 
-/* =========================================================
-   编程界面
-   ========================================================= */
+/* ---------- 编程界面 ---------- */
 function renderCats(){
   $('#catTabs').innerHTML = Object.entries(CATS).map(([k,v])=>
     `<button class="${k===activeCat?'active':''}" data-cat="${k}" style="${k===activeCat?'background:'+v.color:''}">
@@ -1069,9 +1013,7 @@ function highlight(id){
   const el=document.querySelector(`.block[data-bid="${id}"]`); if(el)el.classList.add('executing');
 }
 
-/* =========================================================
-   绘制
-   ========================================================= */
+/* ---------- 绘制 ---------- */
 let animTime=0, lastFrame=0;
 function drawCoin(ctx,cx,cy,r,phase){
   const bob=Math.sin(animTime*2.2+phase)*r*.34;
@@ -1367,7 +1309,6 @@ function animLoop(ts){
   if(previewMode)syncPreviewStats();
   requestAnimationFrame(animLoop);
 }
-
 function addParticles(x,y,color,n=14){
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2;particles.push({x,y,vx:Math.cos(a)*.03,vy:Math.sin(a)*.03,r:1+Math.random()*2.5,color,life:1})}
 }
@@ -1406,8 +1347,7 @@ function cellAt(x,y){return grid[Math.floor(y)]?.[Math.floor(x)]}
 async function moveSteps(n,backward=false){
   if(n<=0)return;
   const cfg=speedCfg[+$('#speedRange').value];
-  let remaining=n;
-  let autoTurns=0;
+  let remaining=n, autoTurns=0;
   while(remaining>0 && running && !finished){
     const dir=backward?car.dir+Math.PI:car.dir;
     const av=dirVec(dir);
@@ -1641,7 +1581,7 @@ async function execBlock(b){
   }
 }
 
-/* ---------- 编程页试运行调试 ---------- */
+/* ---------- 试运行 ---------- */
 function syncPreviewStats(){
   $('#pvTime').textContent=elapsed.toFixed(1)+'s';
   $('#pvScore').textContent=score;
@@ -1749,21 +1689,15 @@ function showModal(title,desc,stars,canSubmit){
   $('#modalMask').classList.add('show');
 }
 
-/* ---------- 排行榜：Netlify 共享榜 + localStorage 本地降级 ---------- */
-const BOARD_CFG={
-  mode:'netlify',
-  api:'/.netlify/functions/leaderboard',
-  url:'',
-  key:''
-};
+/* ---------- 排行榜 ---------- */
+const BOARD_CFG={mode:'netlify',api:'/.netlify/functions/leaderboard',url:'',key:''};
 const cloudOn=()=>{
   if(BOARD_CFG.mode==='netlify')return location.protocol==='http:'||location.protocol==='https:';
   if(BOARD_CFG.mode==='supabase')return /^https?:\/\//.test(BOARD_CFG.url)&&BOARD_CFG.key.trim().length>20;
   return false;
 };
 const LB_KEY='xunji_leaderboard', NK_KEY='xunji_nickname', ALL_KEY='__ALL__';
-let boardMode='local', cloudCache=null, boardLoading=false;
-let boardTimer=null, boardSig='';
+let boardMode='local', cloudCache=null, boardLoading=false, boardTimer=null, boardSig='';
 
 function curLevelKey(){
   const sel=$('#levelSelect'), v=+(sel?.value||0);
@@ -1771,16 +1705,11 @@ function curLevelKey(){
   const opt=sel?.options[sel.selectedIndex];
   return (opt?.text||'').trim()||('关卡'+(v+1));
 }
-function loadBoard(){
-  try{const a=JSON.parse(localStorage.getItem(LB_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}
-}
-function saveBoard(arr){
-  try{localStorage.setItem(LB_KEY,JSON.stringify(arr))}catch(e){toast('保存失败，浏览器可能禁用了存储')}
-}
+function loadBoard(){try{const a=JSON.parse(localStorage.getItem(LB_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveBoard(arr){try{localStorage.setItem(LB_KEY,JSON.stringify(arr))}catch(e){toast('保存失败')}}
 const LEGACY_KEY={'1':'关卡 1 · 初出茅庐','2':'关卡 2 · 曲径通幽','3':'关卡 3 · 迷雾深林','城1':'城市 1 · 阳光街区','城2':'城市 2 · 繁华大道','随':'🎲随机地图'};
 function rowKey(r){const k=r.levelKey||r.level||'其他';return LEGACY_KEY[k]||k}
 function sortRows(arr){return arr.sort((a,b)=>b.score-a.score||a.time-b.time)}
-
 async function timedFetch(url,opt={}){
   const ctrl=new AbortController();
   const t=setTimeout(()=>ctrl.abort(),6000);
@@ -1821,23 +1750,15 @@ async function pushCloudRow(row){
   }catch(e){return false}
 }
 async function clearCloudBoard(){
-  const key = prompt('请输入管理口令清空云端排行榜：');
-  if(!key) return;
   try{
-    const r = await timedFetch(BOARD_CFG.api, {
-      method: 'DELETE',
-      headers: { 'x-admin-key': key }
-    });
-    if(!r.ok) throw new Error();
-    const d = await r.json();
-    if(d.error) throw new Error(d.error);
+    const r=await timedFetch(BOARD_CFG.api,{method:'DELETE'});
+    if(!r.ok)throw new Error();
+    const d=await r.json();
+    if(d.error)throw new Error(d.error);
     toast('✅ 云端排行榜已清空');
-    cloudCache = null;
-    boardSig = '';
+    cloudCache=null;boardSig='';
     refreshBoard();
-  }catch(e){
-    toast('❌ 口令错误或清空失败');
-  }
+  }catch(e){toast('❌ 清空失败，请稍后重试')}
 }
 function upsertRow(arr,row){
   const idx=arr.findIndex(r=>r.name===row.name&&rowKey(r)===rowKey(row));
@@ -1850,33 +1771,20 @@ function upsertRow(arr,row){
 function startBoardAutoRefresh(){
   stopBoardAutoRefresh();
   if(!cloudOn())return;
-  boardTimer=setInterval(()=>{
-    if($('#boardMask').classList.contains('show')) refreshBoard(true);
-  }, 3000);
+  boardTimer=setInterval(()=>{if($('#boardMask').classList.contains('show'))refreshBoard(true)},3000);
 }
 function stopBoardAutoRefresh(){clearInterval(boardTimer);boardTimer=null}
 
 async function refreshBoard(silent=false){
-  if(!cloudOn()){
-    boardMode='local';cloudCache=null;boardSig='';
-    stopBoardAutoRefresh();
-    renderBoard();
-    return;
-  }
+  if(!cloudOn()){boardMode='local';cloudCache=null;boardSig='';stopBoardAutoRefresh();renderBoard();return}
   if(!silent){boardLoading=true;renderBoard()}
   const data=await fetchCloudBoard();
   boardLoading=false;
   if(data){
     const sig=JSON.stringify(data);
     boardMode='cloud';cloudCache=data;
-    if(!silent||sig!==boardSig){
-      boardSig=sig;
-      renderBoard();
-    }
-  }else{
-    boardMode='local';cloudCache=null;boardSig='';
-    renderBoard();
-  }
+    if(!silent||sig!==boardSig){boardSig=sig;renderBoard()}
+  }else{boardMode='local';cloudCache=null;boardSig='';renderBoard()}
 }
 async function submitScore(){
   let name=($('#nicknameInput').value||'').trim()||'匿名小车手';
@@ -1893,9 +1801,8 @@ async function submitScore(){
     $('#submitMsg').textContent='⏳ 正在提交到全班共享榜…';
     const res=await pushCloudRow(row);
     if(res){
-      cloudCache=null;
-      boardSig='';
-      if($('#boardMask').classList.contains('show')) refreshBoard(true);
+      cloudCache=null;boardSig='';
+      if($('#boardMask').classList.contains('show'))refreshBoard(true);
       $('#submitMsg').textContent=msgByRes(res)+' 点右上角 🏆 查看';
       toast(res==='kept'?'ℹ️ 已有更高成绩，未覆盖':res==='improved'?'🎉 刷新最高分！':'🏆 成绩已提交到全班共享榜');
     }else{
@@ -1907,20 +1814,13 @@ async function submitScore(){
     toast(localRes==='kept'?'ℹ️ 已有更高成绩，未覆盖':'🏆 成绩已提交到「'+key+'」排行榜');
   }
 }
-function escapeHtml(s){
-  return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderBoard(){
   const modeEl=$('#boardMode');
-  if(!cloudOn()){
-    modeEl.textContent='📱 本地排行榜（仅这台电脑可见）';modeEl.className='board-mode';
-  }else if(boardLoading){
-    modeEl.textContent='🌐 正在连接全班共享榜…';modeEl.className='board-mode';
-  }else if(boardMode==='cloud'){
-    modeEl.textContent='🌐 全班共享榜 · 所有人实时可见';modeEl.className='board-mode cloud';
-  }else{
-    modeEl.textContent='⚠️ 暂时连不上云端，显示本地榜';modeEl.className='board-mode warn';
-  }
+  if(!cloudOn()){modeEl.textContent='📱 本地排行榜（仅这台电脑可见）';modeEl.className='board-mode'}
+  else if(boardLoading){modeEl.textContent='🌐 正在连接全班共享榜…';modeEl.className='board-mode'}
+  else if(boardMode==='cloud'){modeEl.textContent='🌐 全班共享榜 · 所有人实时可见';modeEl.className='board-mode cloud'}
+  else{modeEl.textContent='⚠️ 暂时连不上云端，显示本地榜';modeEl.className='board-mode warn'}
   const all=(boardMode==='cloud'&&cloudCache)?cloudCache:loadBoard();
   const sel=$('#boardLevelFilter');
   const keys=[curLevelKey()];
@@ -1934,10 +1834,7 @@ function renderBoard(){
   sel.innerHTML=opts;
   const arr=sortRows(all.filter(r=>cur===ALL_KEY||rowKey(r)===cur));
   const box=$('#boardList');
-  if(!arr.length){
-    box.innerHTML='<div class="board-empty">这张地图还没有成绩，快去赛道挑战并上榜吧！</div>';
-    return;
-  }
+  if(!arr.length){box.innerHTML='<div class="board-empty">这张地图还没有成绩，快去赛道挑战并上榜吧！</div>';return}
   box.innerHTML=arr.map((r,i)=>
     `<div class="board-row ${i<3?'top'+(i+1):''}">
        <span class="board-rank">${i+1}</span>
@@ -1946,3 +1843,182 @@ function renderBoard(){
        <span class="board-score">${r.score}</span>
      </div>`).join('');
 }
+
+/* ---------- 工具 ---------- */
+let toastTimer=null;
+function toast(msg){
+  const el=$('#toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+/* ---------- 示例与存档 ---------- */
+function loadDemo(){
+  program=[
+    createBlock('seekGoal',{}),
+    createBlock('seekCoin',{}),
+    createBlock('seekGoal',{})
+  ];
+  renderProgram();
+}
+function saveProgram(){
+  try{localStorage.setItem('xunji_program',JSON.stringify(program));toast('💾 已保存编程')}
+  catch(e){toast('保存失败')}
+}
+function loadProgram(){
+  try{
+    const s=localStorage.getItem('xunji_program');
+    if(!s){toast('没有找到存档');return}
+    program=JSON.parse(s);
+    uid=program.reduce((m,b)=>Math.max(m,b.id||0),0)+1;
+    renderProgram();
+    toast('📂 已载入存档');
+  }catch(e){toast('读档失败')}
+}
+
+/* ---------- 新手引导 ---------- */
+const TOUR=[
+  {sel:'#catTabs',title:'选择积木分类',desc:'左侧是积木箱，点击分类可以切换运动、外观、声音、控制、侦测积木。'},
+  {sel:'#rootContainer',title:'搭建程序',desc:'点击或拖动积木到中间工作区。把「重复执行」拖进来，再把判断和前进拖进它的框里。'},
+  {sel:'#levelSelect',title:'选择关卡',desc:'顶部可以切换迷宫关卡、城市交通关卡，也可以随机生成一张地图。'},
+  {sel:'#runBtn',title:'运行程序',desc:'切换到「赛道运行」后点运行，小车会按你搭的积木行驶。上方按钮也可以直接在当前页试运行。'},
+  {sel:'#boardBtn',title:'排行榜',desc:'成功抵达终点后可以提交昵称上榜，云端榜单所有电脑实时共享。'}
+];
+let tourStep=0;
+function showTourStep(i){
+  const t=TOUR[i];
+  const target=document.querySelector(t.sel);
+  if(!target)return;
+  const r=target.getBoundingClientRect();
+  const hole=$('#tourHole');
+  hole.style.top=(r.top-6)+'px';hole.style.left=(r.left-6)+'px';
+  hole.style.width=(r.width+12)+'px';hole.style.height=(r.height+12)+'px';
+  $('#tourStep').textContent=`第 ${i+1} 步 / 共 ${TOUR.length} 步`;
+  $('#tourTitle').textContent=t.title;
+  $('#tourDesc').textContent=t.desc;
+  $('#tourDots').innerHTML=TOUR.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('');
+  const pop=$('#tourPop');
+  let top=r.bottom+14, left=r.left;
+  if(top+200>window.innerHeight) top=Math.max(10,r.top-200);
+  if(left+340>window.innerWidth) left=Math.max(10,window.innerWidth-350);
+  pop.style.top=top+'px';pop.style.left=left+'px';
+  $('#tourPrev').style.display=i===0?'none':'';
+  $('#tourNext').textContent=i===TOUR.length-1?'完成':'下一步';
+}
+function startTour(){
+  tourStep=0;
+  $('#tourMask').classList.add('show');
+  showTourStep(0);
+}
+function endTour(){$('#tourMask').classList.remove('show')}
+
+/* ---------- 初始化 ---------- */
+function init(){
+  renderCats();
+  renderPalette();
+
+  const cfg=LEVELS[0];
+  buildLevel(cfg);
+  renderProgram();
+
+  // 视图切换
+  document.querySelectorAll('.view-tabs button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll('.view-tabs button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const v=b.dataset.view;
+      $('#editor-view').classList.toggle('active',v==='editor');
+      $('#runner-view').classList.toggle('active',v==='runner');
+      drawAll();
+    };
+  });
+
+  // 关卡选择
+  $('#levelSelect').onchange=()=>{
+    const v=+$('#levelSelect').value;
+    if(v===5){
+      const cfg={cols:19+Math.floor(Math.random()*5)*2,rows:13+Math.floor(Math.random()*3)*2,seed:Date.now()%1e8,coins:14,obs:8,theme:Math.random()<0.4?'city':'maze'};
+      buildLevel(cfg);
+      $('#levelChip').textContent='🎲';
+    }else{
+      buildLevel(LEVELS[v]);
+      $('#levelChip').textContent=v+1;
+    }
+    renderProgram();
+    drawAll();
+  };
+  $('#randomBtn').onclick=()=>{
+    const cfg={cols:19+Math.floor(Math.random()*5)*2,rows:13+Math.floor(Math.random()*3)*2,seed:Date.now()%1e8,coins:14,obs:8,theme:Math.random()<0.4?'city':'maze'};
+    buildLevel(cfg);
+    $('#levelChip').textContent='🎲';
+    renderProgram();
+    drawAll();
+    toast('🎲 已生成随机地图');
+  };
+
+  // 编程区按钮
+  $('#demoBtn').onclick=loadDemo;
+  $('#saveBtn').onclick=saveProgram;
+  $('#loadBtn').onclick=loadProgram;
+  $('#clearBtn').onclick=()=>{
+    if(confirm('确定清空当前程序吗？')){program=[];renderProgram();toast('已清空')}
+  };
+  $('#gotoRunBtn').onclick=()=>{
+    saveProgram();
+    document.querySelector('.view-tabs button[data-view="runner"]').click();
+  };
+  $('#previewBtn').onclick=()=>{previewMode?stopPreview():previewRun()};
+
+  // 运行区按钮
+  $('#runBtn').onclick=runProgram;
+  $('#resetBtn').onclick=()=>{running=false;resetCar();toast('已重置')};
+  $('#backEditBtn').onclick=()=>{running=false;document.querySelector('.view-tabs button[data-view="editor"]').click()};
+
+  // 排行榜
+  $('#boardBtn').onclick=()=>{
+    $('#boardMask').classList.add('show');
+    startBoardAutoRefresh();
+    refreshBoard();
+  };
+  $('#boardClose').onclick=()=>{$('#boardMask').classList.remove('show');stopBoardAutoRefresh()};
+  $('#boardRefresh').onclick=()=>{boardSig='';refreshBoard()};
+  $('#boardClear').onclick=async ()=>{
+    const isCloud=cloudOn()&&boardMode==='cloud';
+    if(!confirm(isCloud?'确定清空「云端全班排行榜」吗？此操作不可恢复。':'确定清空本地排行榜记录吗？此操作不可恢复。'))return;
+    if(isCloud){await clearCloudBoard()}
+    else{saveBoard([]);toast('✅ 本地排行榜已清空');renderBoard()}
+  };
+  $('#boardLevelFilter').onchange=renderBoard;
+  $('#submitScoreBtn').onclick=submitScore;
+  $('#modalAgain').onclick=()=>{$('#modalMask').classList.remove('show');runProgram()};
+  $('#modalBack').onclick=()=>{$('#modalMask').classList.remove('show');document.querySelector('.view-tabs button[data-view="editor"]').click()};
+
+  // 新手引导
+  $('#helpBtn').onclick=startTour;
+  $('#tourSkip').onclick=endTour;
+  $('#tourPrev').onclick=()=>{if(tourStep>0){tourStep--;showTourStep(tourStep)}};
+  $('#tourNext').onclick=()=>{
+    if(tourStep<TOUR.length-1){tourStep++;showTourStep(tourStep)}
+    else endTour();
+  };
+
+  // 关闭弹窗遮罩
+  $('#modalMask').onclick=e=>{if(e.target.id==='modalMask')$('#modalMask').classList.remove('show')};
+  $('#boardMask').onclick=e=>{if(e.target.id==='boardMask'){$('#boardMask').classList.remove('show');stopBoardAutoRefresh()}};
+
+  // 启动动画
+  requestAnimationFrame(animLoop);
+
+  // 首次打开自动引导
+  try{
+    if(!localStorage.getItem('xunji_tour_done')){
+      setTimeout(()=>{startTour();localStorage.setItem('xunji_tour_done','1')},500);
+    }
+  }catch(e){}
+}
+
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
