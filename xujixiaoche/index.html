@@ -1750,15 +1750,23 @@ async function pushCloudRow(row){
   }catch(e){return false}
 }
 async function clearCloudBoard(){
+  const key = prompt('请输入清空口令：');
+  if(!key) return;
   try{
-    const r=await timedFetch(BOARD_CFG.api,{method:'DELETE'});
-    if(!r.ok)throw new Error();
-    const d=await r.json();
-    if(d.error)throw new Error(d.error);
+    const r = await timedFetch(BOARD_CFG.api, {
+      method: 'DELETE',
+      headers: { 'x-admin-key': key }
+    });
+    if(!r.ok) throw new Error();
+    const d = await r.json();
+    if(d.error) throw new Error(d.error);
     toast('✅ 云端排行榜已清空');
-    cloudCache=null;boardSig='';
+    cloudCache = null;
+    boardSig = '';
     refreshBoard();
-  }catch(e){toast('❌ 清空失败，请稍后重试')}
+  }catch(e){
+    toast('❌ 口令错误或清空失败');
+  }
 }
 function upsertRow(arr,row){
   const idx=arr.findIndex(r=>r.name===row.name&&rowKey(r)===rowKey(row));
@@ -1983,11 +1991,11 @@ function init(){
   };
   $('#boardClose').onclick=()=>{$('#boardMask').classList.remove('show');stopBoardAutoRefresh()};
   $('#boardRefresh').onclick=()=>{boardSig='';refreshBoard()};
-  $('#boardClear').onclick=async ()=>{
-    const isCloud=cloudOn()&&boardMode==='cloud';
-    if(!confirm(isCloud?'确定清空「云端全班排行榜」吗？此操作不可恢复。':'确定清空本地排行榜记录吗？此操作不可恢复。'))return;
-    if(isCloud){await clearCloudBoard()}
-    else{saveBoard([]);toast('✅ 本地排行榜已清空');renderBoard()}
+  $('#boardClear').onclick = async () => {
+    const isCloud = cloudOn() && boardMode === 'cloud';
+    if(!confirm(isCloud ? '确定清空「云端全班排行榜」吗？需要输入口令。' : '确定清空本地排行榜记录吗？此操作不可恢复。')) return;
+    if(isCloud){ await clearCloudBoard(); }
+    else { saveBoard([]); toast('✅ 本地排行榜已清空'); renderBoard(); }
   };
   $('#boardLevelFilter').onchange=renderBoard;
   $('#submitScoreBtn').onclick=submitScore;
